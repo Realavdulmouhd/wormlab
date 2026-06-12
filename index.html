@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Pick an npm package, imagine its owner's account is stolen, and watch how far a simulated worm travels through the real dependency graph." />
+    <title>WormLab: a simulated npm outbreak</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/page/style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="strip" aria-label="Controls">
+        <header>
+          <h1>WormLab</h1>
+          <p>Pick an npm package. Imagine its owner's account is stolen. See how far a worm could travel.</p>
+        </header>
+
+        <div class="block">
+          <label for="search">Start from this package</label>
+          <div class="search">
+            <input id="search" type="text" role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" disabled />
+            <ul id="matches" role="listbox" aria-label="Matching packages" hidden></ul>
+          </div>
+          <p id="start-facts" class="fine"></p>
+        </div>
+
+        <fieldset class="block" id="defenses">
+          <legend>Defenses, used by <span id="share-on"></span> projects</legend>
+        </fieldset>
+
+        <div class="block actions">
+          <button id="play" class="primary" type="button" disabled>Start outbreak</button>
+          <button id="another" type="button" disabled>Roll new dice</button>
+        </div>
+
+        <section class="block" aria-labelledby="result-title" id="result" hidden>
+          <h2 id="result-title">Simulated result</h2>
+          <p id="result-text"></p>
+          <div id="repeats"></div>
+          <div class="actions">
+            <button id="copy-link" type="button">Copy link</button>
+            <button id="save-image" type="button">Save image</button>
+          </div>
+          <p id="share-note" class="fine" role="status"></p>
+          <details id="reached">
+            <summary>Every package reached, in order</summary>
+            <ol id="reached-list"></ol>
+          </details>
+        </section>
+
+        <footer class="fine">
+          <p id="data-note"></p>
+          <p>
+            <button id="replay-story" type="button" class="text" disabled>Watch the intro</button>
+            <a href="https://github.com/Realavdulmouhd/wormlab/blob/main/docs/model.md">What the model assumes</a>
+          </p>
+        </footer>
+      </section>
+
+      <section class="map" aria-label="Outbreak map">
+        <canvas id="map" tabindex="0" role="application" aria-label="Map of npm packages. Arrow keys move it, plus and minus zoom, 0 shows all of it. After a run, the result lists every package reached."></canvas>
+        <div id="marks" aria-hidden="true"></div>
+        <div class="counts">
+          <p class="stamp">Simulated</p>
+          <dl>
+            <div><dd id="count-packages">0</dd><dt>packages reached</dt></div>
+            <div><dd id="count-accounts">0</dd><dt>accounts taken</dt></div>
+            <div><dd id="count-minutes">0</dd><dt>minutes passed</dt></div>
+          </dl>
+        </div>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out">&minus;</button>
+          <button id="zoom-fit" type="button">Fit</button>
+        </div>
+        <p id="map-note" role="status">Loading the package graph.</p>
+        <div class="foot">
+          <ul class="key" aria-label="Key">
+            <li><i class="dot"></i>not reached</li>
+            <li><i class="disc"></i>republished by the worm</li>
+            <li><i class="ring"></i>project installed it</li>
+            <li id="key-spared" hidden><i class="square"></i>spared by the defenses</li>
+          </ul>
+          <div id="curve"></div>
+        </div>
+        <aside id="path" aria-labelledby="path-title" hidden>
+          <button id="path-close" type="button" aria-label="Close">&times;</button>
+          <h2 id="path-title" tabindex="-1"></h2>
+          <p id="path-summary"></p>
+          <ol id="path-steps"></ol>
+        </aside>
+        <div id="story" role="region" aria-label="Intro" hidden>
+          <p id="story-text" aria-live="polite"></p>
+          <div class="story-line"><i id="story-progress"></i></div>
+          <div class="actions">
+            <button id="story-next" type="button" class="primary" hidden>Next</button>
+            <button id="story-skip" type="button">Skip intro</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <noscript>WormLab runs its simulation in your browser and needs JavaScript.</noscript>
+    <p id="announce" class="unseen" role="status"></p>
+    <script type="module" src="/src/page/main.ts"></script>
+  </body>
+</html>
