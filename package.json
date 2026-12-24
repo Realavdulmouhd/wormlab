@@ -1,0 +1,34 @@
+{
+  "name": "wormlab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Simulates how far a worm could travel through npm's real dependency graph from one stolen account.",
+  "license": "MIT",
+  "author": "Realavdulmouhd <118691209+Realavdulmouhd@users.noreply.github.com>",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:page": "playwright test",
+    "collect": "node scripts/collect.ts",
+    "graph": "node scripts/build-graph.ts",
+    "measure": "node scripts/measure.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/d3-force": "3.0.10",
+    "@types/node": "22.20.8",
+    "@types/semver": "7.8.0",
+    "d3-force": "3.0.1",
+    "npm-high-impact": "1.14.0",
+    "semver": "7.8.6",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
